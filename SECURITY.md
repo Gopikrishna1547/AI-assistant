@@ -1,0 +1,41 @@
+# Security Policy
+
+## Reporting a vulnerability
+
+Do not open a public issue containing exploit details, credentials, private workbook
+data, or personal information. Contact the repository owner privately through their
+GitHub profile and include the affected version, impact, and reproduction guidance.
+
+## Phase 1 controls
+
+- Environment settings are validated before application startup.
+- Wildcard CORS origins are rejected.
+- API errors are sanitized and responses carry server-generated request IDs.
+- Production API documentation is disabled.
+- Containers run without root privileges where supported.
+- Application containers use read-only filesystems and `no-new-privileges`.
+- Service ports bind to localhost in the development Compose file.
+- Secrets, uploaded workbooks, and temporary data are ignored by Git.
+
+## Workbook safety requirements
+
+Workbook handling is not implemented in Phase 1. Future workbook features must:
+
+- Validate size, extension, MIME type, filename, and path before parsing.
+- Use isolated temporary storage and deterministic deletion.
+- Detect macros and external links without executing or refreshing them.
+- Never execute VBA, Office Scripts, embedded objects, or unrestricted formulas.
+- Never modify the original upload.
+- Avoid logging cell values, formulas, workbook content, or sensitive filenames.
+
+## Secrets
+
+Never commit `.env`, API keys, tokens, passwords, connection strings, or model
+credentials. `NEXT_PUBLIC_*` values are visible to every browser user and must never
+contain secrets. `.env.example` is documentation only.
+
+## Supported versions
+
+Until the first release, security fixes are applied to the active `dev` integration
+line and current feature branches. A version support table will be published with
+the first stable release.

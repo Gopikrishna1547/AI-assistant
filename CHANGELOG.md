@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project will be documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases will use
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- FastAPI application foundation with liveness and readiness endpoints.
+- Next.js project-status application shell.
+- Typed environment configuration and structured API error handling.
+- Backend and frontend test, lint, type-check, and build configuration.
+- Docker Compose and GitHub Actions foundations.
+- Architecture, setup, testing, security, and feature documentation.
