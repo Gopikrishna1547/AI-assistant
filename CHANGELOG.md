@@ -14,3 +14,6 @@ All notable changes to this project will be documented here. The format follows
 - Backend and frontend test, lint, type-check, and build configuration.
 - Docker Compose and GitHub Actions foundations.
 - Architecture, setup, testing, security, and feature documentation.
+- Dependency-free Excel formula lexer and bounded Pratt parser with typed AST nodes.
+- `POST /api/v1/formulas/parse` with structured validation and parser errors.
+- Formula length, token, nesting, and argument-count security limits.

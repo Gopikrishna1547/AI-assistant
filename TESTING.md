@@ -14,6 +14,11 @@ analysis, production build validation, and Docker configuration validation.
 
 Coverage must remain at or above 90 percent for the current backend application.
 
+Formula-parser coverage includes lexical spans, typed AST construction, precedence,
+Excel exponent associativity, nested and dynamic-array functions, structured and
+external references, arrays, malformed syntax, unsupported notation, API contracts,
+sanitized errors, and every configured resource limit.
+
 ## Frontend
 
 ```bash
