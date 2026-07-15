@@ -1,0 +1,41 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node.js
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# IDE and operating system
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Uploaded and temporary workbook files
+uploads/
+temp/
+tmp/
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+
+# Keep approved sample files when added intentionally
+!sample_workbooks/**/*.xlsx
+!sample_workbooks/**/*.csv
