@@ -1,12 +1,19 @@
 """FastAPI application factory and default application instance."""
 
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.router import api_router
 from backend.app.core.config import Settings, get_settings
-from backend.app.core.errors import unexpected_error_handler
+from backend.app.core.errors import (
+    formula_parser_error_handler,
+    request_validation_error_handler,
+    unexpected_error_handler,
+)
 from backend.app.core.middleware import RequestIDMiddleware
+from backend.app.services.formula_parser.errors import FormulaParserError
+from backend.app.services.formula_parser.service import FormulaParserService
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -19,14 +26,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
     )
     application.state.settings = resolved_settings
+    application.state.formula_parser = FormulaParserService()
     application.add_middleware(RequestIDMiddleware)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=list(resolved_settings.frontend_origins),
         allow_credentials=False,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
         allow_headers=["Content-Type", "X-Request-ID"],
     )
+    application.add_exception_handler(RequestValidationError, request_validation_error_handler)
+    application.add_exception_handler(FormulaParserError, formula_parser_error_handler)
     application.add_exception_handler(Exception, unexpected_error_handler)
     application.include_router(api_router)
     return application
