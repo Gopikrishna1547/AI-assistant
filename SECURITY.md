@@ -28,6 +28,19 @@ Workbook handling is not implemented in Phase 1. Future workbook features must:
 - Never modify the original upload.
 - Avoid logging cell values, formulas, workbook content, or sensitive filenames.
 
+## Formula parser controls
+
+- Formula text is untrusted and is never evaluated or logged.
+- The parser uses a linear scanner and bounded Pratt parser without dynamic code
+  execution, subprocesses, filesystem access, or network access.
+- Configurable limits cover formula length, token count, nesting depth, and function
+  argument count.
+- External workbook references are returned as inert syntax and are never resolved.
+- Errors contain stable categories and source positions without echoing complete
+  formulas or token lexemes.
+- Unsupported R1C1, 3-D, union, whitespace-intersection, and localized-separator
+  notation is rejected explicitly.
+
 ## Secrets
 
 Never commit `.env`, API keys, tokens, passwords, connection strings, or model

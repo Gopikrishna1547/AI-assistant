@@ -1,10 +1,11 @@
 # System Architecture
 
-## Current phase
+## Current implementation
 
-Phase 1 is a modular monorepo scaffold. It contains an HTTP API, a web application,
-validated configuration, automated checks, and local infrastructure definitions. It
-does not contain Excel, AI, authentication, persistence, or retrieval functionality.
+The project is a modular monorepo with an HTTP API, web application, validated
+configuration, automated checks, local infrastructure definitions, and an isolated
+Excel formula-parser domain. It does not yet contain formula semantics, workbook
+handling, AI, authentication, persistence, or retrieval functionality.
 
 ## Target architecture
 
@@ -35,9 +36,13 @@ replaced without splitting the deployment prematurely.
 - `backend/app/api/` owns versioned HTTP routing.
 - `backend/app/core/` owns configuration, middleware, and sanitized errors.
 - `backend/app/schemas/` owns public response contracts.
+- `backend/app/services/formula_parser/` owns the dependency-free lexer, typed AST,
+  bounded Pratt parser, structured parser errors, and syntax inventories.
 
-The health endpoints contain no dependency checks because database and cache clients
-do not yet exist. Readiness will be extended only when real dependencies are added.
+The formula-parser domain has no dependency on FastAPI, databases, workbook
+libraries, LLM providers, filesystem access, or network access. The API translates
+domain results into Pydantic response schemas and safe HTTP 422 errors. Health
+readiness contains no database or cache checks because those clients do not exist.
 
 ### Frontend
 
@@ -54,6 +59,9 @@ in this phase.
 
 - Provider-specific SDKs stay behind interfaces.
 - HTTP schemas do not become domain models by default.
+- Formula syntax is parsed deterministically and never evaluated.
+- Formula input is bounded by length, token, nesting, and argument limits.
+- Unsupported formula notation is rejected instead of guessed.
 - Uploaded files are untrusted and must pass a security gateway before parsing.
 - Workbook inspection is read-only; original files are never modified.
 - Macros, external links, and unrestricted formulas are never executed.

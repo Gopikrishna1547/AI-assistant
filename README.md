@@ -2,8 +2,9 @@
 
 A secure, professional conversational assistant for advanced Microsoft Excel work.
 The planned product covers formula engineering, workbook analysis, auditing, data
-quality, and retrieval-backed expert guidance. Phase 1 establishes only the
-application and engineering foundations; Excel and AI features are not yet present.
+quality, and retrieval-backed expert guidance. The current implementation includes
+the application foundation and a safe syntax parser for a bounded Excel formula
+subset; formula evaluation and AI features are not yet present.
 
 ## Current capabilities
 
@@ -14,6 +15,8 @@ application and engineering foundations; Excel and AI features are not yet prese
 - Backend and frontend automated checks
 - Docker Compose foundation for the applications, PostgreSQL, and Redis
 - GitHub Actions continuous integration
+- Deterministic Excel formula lexer, typed AST parser, and formula parsing API
+- Structured formula syntax, unsupported-notation, and resource-limit errors
 
 ## Quick start
 
@@ -51,6 +54,7 @@ The API is available at `http://localhost:8000`, and the web application at
 - [Project requirements](docs/project-plan.md)
 - [Development workflow](docs/codex-workflow.md)
 - [Phase 1 feature record](docs/features/project-scaffold.md)
+- [Formula parser](docs/features/formula-parser.md)
 
 ## Development workflow
 
@@ -63,6 +67,7 @@ review, and documentation under `docs/features/`.
 
 ## Safety status
 
-This phase accepts no workbook uploads and executes no formulas, macros, or
-external workbook links. Never commit credentials, uploaded workbooks, personal
-datasets, or generated temporary files.
+The parser treats formulas and external workbook references as inert text. It does
+not calculate formulas, open workbooks, execute macros, or resolve external links.
+Never commit credentials, uploaded workbooks, personal datasets, or generated
+temporary files.
