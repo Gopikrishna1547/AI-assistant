@@ -6,11 +6,14 @@
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .venv/
 venv/
+.coverage
+htmlcov/
 
 # Node.js
 node_modules/
@@ -18,6 +21,8 @@ node_modules/
 dist/
 build/
 coverage/
+.turbo/
+*.tsbuildinfo
 
 # IDE and operating system
 .DS_Store
@@ -35,6 +40,10 @@ tmp/
 *.xlsm
 *.xlsb
 *.csv
+
+# Local service data
+postgres_data/
+redis_data/
 
 # Keep approved sample files when added intentionally
 !sample_workbooks/**/*.xlsx
