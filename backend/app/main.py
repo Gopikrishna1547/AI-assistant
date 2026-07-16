@@ -12,6 +12,7 @@ from backend.app.core.errors import (
     unexpected_error_handler,
 )
 from backend.app.core.middleware import RequestIDMiddleware
+from backend.app.services.formula_analysis.analyzer import FormulaAnalyzer
 from backend.app.services.formula_parser.errors import FormulaParserError
 from backend.app.services.formula_parser.service import FormulaParserService
 
@@ -27,6 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.state.settings = resolved_settings
     application.state.formula_parser = FormulaParserService()
+    application.state.formula_analyzer = FormulaAnalyzer()
     application.add_middleware(RequestIDMiddleware)
     application.add_middleware(
         CORSMiddleware,
