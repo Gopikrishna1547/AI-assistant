@@ -161,7 +161,7 @@ class FormulaParser:
         if initial.kind is TokenKind.RIGHT_PAREN:
             closing = self._advance()
             return FunctionCallNode(
-                name=name.lexeme.upper(),
+                name=name.lexeme,
                 arguments=(),
                 span=SourceSpan.covering(name.span, closing.span),
             )
@@ -182,7 +182,7 @@ class FormulaParser:
                     self._check_argument_count(arguments, current)
                 closing = self._advance()
                 return FunctionCallNode(
-                    name=name.lexeme.upper(),
+                    name=name.lexeme,
                     arguments=tuple(arguments),
                     span=SourceSpan.covering(name.span, closing.span),
                 )
