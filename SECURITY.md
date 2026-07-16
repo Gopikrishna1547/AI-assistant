@@ -41,6 +41,17 @@ Workbook handling is not implemented in Phase 1. Future workbook features must:
 - Unsupported R1C1, 3-D, union, whitespace-intersection, and localized-separator
   notation is rejected explicitly.
 
+## Formula analysis controls
+
+- Analysis consumes the bounded typed AST and never reparses or evaluates formulas.
+- The function catalog and argument rules are static trusted application data; user
+  definitions and dynamic rule loading are not accepted.
+- Unknown functions are reported but never resolved, imported, or executed.
+- Compatibility checks perform no request-time filesystem or network access.
+- External references remain inert and volatile functions are reported as warnings.
+- Formula text is excluded from logs and all error responses, including unexpected
+  HTTP 500 failures.
+
 ## Secrets
 
 Never commit `.env`, API keys, tokens, passwords, connection strings, or model

@@ -17,3 +17,6 @@ All notable changes to this project will be documented here. The format follows
 - Dependency-free Excel formula lexer and bounded Pratt parser with typed AST nodes.
 - `POST /api/v1/formulas/parse` with structured validation and parser errors.
 - Formula length, token, nesting, and argument-count security limits.
+- Immutable 50-function semantic catalog with declarative argument validation.
+- Formula compatibility, dynamic-array, volatility, and inert-reference findings.
+- `POST /api/v1/formulas/analyze` with four advisory Excel compatibility profiles.
