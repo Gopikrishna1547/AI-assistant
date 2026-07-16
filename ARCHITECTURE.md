@@ -4,9 +4,9 @@
 
 The project is a modular monorepo with an HTTP API, web application, validated
 configuration, automated checks, local infrastructure definitions, and isolated
-Excel formula-parser and semantic-analysis domains. It does not yet contain formula
-calculation, prose explanation, workbook handling, AI, authentication, persistence,
-or retrieval functionality.
+Excel formula-parser, semantic-analysis, and deterministic-explanation domains. It
+does not yet contain formula calculation, generative explanation, workbook handling,
+AI, authentication, persistence, or retrieval functionality.
 
 ## Target architecture
 
@@ -41,6 +41,8 @@ replaced without splitting the deployment prematurely.
   bounded Pratt parser, structured parser errors, and syntax inventories.
 - `backend/app/services/formula_analysis/` owns the immutable function catalog,
   declarative argument rules, compatibility profiles, and source-ordered findings.
+- `backend/app/services/formula_explanation/` owns deterministic AST summaries and
+  typed, source-ordered explanation steps.
 
 The formula-parser domain has no dependency on FastAPI, databases, workbook
 libraries, LLM providers, filesystem access, or network access. The API translates
@@ -51,6 +53,11 @@ The formula-analysis domain consumes the parser's typed result without reparsing
 It performs catalog-based checks only and has no evaluation, reference-resolution,
 filesystem, network, or infrastructure access. The HTTP adapter composes the two
 services for `POST /api/v1/formulas/analyze`.
+
+The formula-explanation domain consumes the same parse result and its matching
+analysis result. The HTTP adapter parses once, analyzes once, and then explains for
+`POST /api/v1/formulas/explain`. Explanation is structural and catalog-backed; it
+does not calculate results or infer workbook-specific intent.
 
 ### Frontend
 
