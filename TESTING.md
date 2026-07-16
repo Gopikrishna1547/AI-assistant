@@ -19,6 +19,11 @@ Excel exponent associativity, nested and dynamic-array functions, structured and
 external references, arrays, malformed syntax, unsupported notation, API contracts,
 sanitized errors, and every configured resource limit.
 
+Formula-analysis coverage includes catalog invariants, argument-rule forms, known
+and unknown functions, nested and duplicate occurrences, source order, profile
+compatibility, dynamic arrays, volatility, inert external references, parse-once
+API composition, request IDs, parser-error reuse, and formula confidentiality.
+
 ## Frontend
 
 ```bash

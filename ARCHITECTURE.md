@@ -3,9 +3,10 @@
 ## Current implementation
 
 The project is a modular monorepo with an HTTP API, web application, validated
-configuration, automated checks, local infrastructure definitions, and an isolated
-Excel formula-parser domain. It does not yet contain formula semantics, workbook
-handling, AI, authentication, persistence, or retrieval functionality.
+configuration, automated checks, local infrastructure definitions, and isolated
+Excel formula-parser and semantic-analysis domains. It does not yet contain formula
+calculation, prose explanation, workbook handling, AI, authentication, persistence,
+or retrieval functionality.
 
 ## Target architecture
 
@@ -38,11 +39,18 @@ replaced without splitting the deployment prematurely.
 - `backend/app/schemas/` owns public response contracts.
 - `backend/app/services/formula_parser/` owns the dependency-free lexer, typed AST,
   bounded Pratt parser, structured parser errors, and syntax inventories.
+- `backend/app/services/formula_analysis/` owns the immutable function catalog,
+  declarative argument rules, compatibility profiles, and source-ordered findings.
 
 The formula-parser domain has no dependency on FastAPI, databases, workbook
 libraries, LLM providers, filesystem access, or network access. The API translates
 domain results into Pydantic response schemas and safe HTTP 422 errors. Health
 readiness contains no database or cache checks because those clients do not exist.
+
+The formula-analysis domain consumes the parser's typed result without reparsing.
+It performs catalog-based checks only and has no evaluation, reference-resolution,
+filesystem, network, or infrastructure access. The HTTP adapter composes the two
+services for `POST /api/v1/formulas/analyze`.
 
 ### Frontend
 
