@@ -3,9 +3,9 @@
 A secure, professional conversational assistant for advanced Microsoft Excel work.
 The planned product covers formula engineering, workbook analysis, auditing, data
 quality, and retrieval-backed expert guidance. The current implementation includes
-the application foundation, a safe syntax parser, and deterministic semantic
-analysis for a bounded Excel formula subset; formula evaluation and AI features are
-not yet present.
+the application foundation, a safe syntax parser, deterministic semantic analysis,
+and structured formula explanations for a bounded Excel formula subset; formula
+evaluation and AI features are not yet present.
 
 ## Current capabilities
 
@@ -19,6 +19,7 @@ not yet present.
 - Deterministic Excel formula lexer, typed AST parser, and formula parsing API
 - Structured formula syntax, unsupported-notation, and resource-limit errors
 - Deterministic function, argument, compatibility, volatility, and external-reference analysis
+- Deterministic AST-based formula summaries and source-ordered explanation steps
 
 ## Quick start
 
@@ -58,6 +59,7 @@ The API is available at `http://localhost:8000`, and the web application at
 - [Phase 1 feature record](docs/features/project-scaffold.md)
 - [Formula parser](docs/features/formula-parser.md)
 - [Formula semantic analysis](docs/features/formula-analysis.md)
+- [Formula explanation](docs/features/formula-explanation.md)
 
 ## Development workflow
 
@@ -70,8 +72,8 @@ review, and documentation under `docs/features/`.
 
 ## Safety status
 
-The parser and analyzer treat formulas and external workbook references as inert
-text. They do not calculate formulas, open workbooks, execute macros, or resolve
-external links.
+The parser, analyzer, and explainer treat formulas and external workbook references
+as inert text. They do not calculate formulas, open workbooks, execute macros, or
+resolve external links.
 Never commit credentials, uploaded workbooks, personal datasets, or generated
 temporary files.

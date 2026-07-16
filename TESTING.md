@@ -24,6 +24,11 @@ and unknown functions, nested and duplicate occurrences, source order, profile
 compatibility, dynamic arrays, volatility, inert external references, parse-once
 API composition, request IDs, parser-error reuse, and formula confidentiality.
 
+Formula-explanation coverage includes root summaries, nested source order, depth,
+operators, literals, arrays, missing arguments, known and unknown functions,
+unresolved reference kinds, compatibility context, parse-once and analyze-once API
+composition, request IDs, error reuse, and formula confidentiality.
+
 ## Frontend
 
 ```bash

@@ -20,3 +20,5 @@ All notable changes to this project will be documented here. The format follows
 - Immutable 50-function semantic catalog with declarative argument validation.
 - Formula compatibility, dynamic-array, volatility, and inert-reference findings.
 - `POST /api/v1/formulas/analyze` with four advisory Excel compatibility profiles.
+- Deterministic formula summaries and typed source-ordered explanation steps.
+- `POST /api/v1/formulas/explain` with embedded semantic-analysis context.

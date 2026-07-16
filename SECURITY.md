@@ -52,6 +52,16 @@ Workbook handling is not implemented in Phase 1. Future workbook features must:
 - Formula text is excluded from logs and all error responses, including unexpected
   HTTP 500 failures.
 
+## Formula explanation controls
+
+- Explanation consumes existing bounded parse and analysis results without reparsing.
+- Messages come from fixed application templates and trusted catalog classifications.
+- Explanations never calculate values, resolve references, or claim logical correctness.
+- Unknown functions are identified conservatively and their behavior is not inferred.
+- No formula, reference, workbook, network, filesystem, subprocess, or dynamic-code
+  execution path is introduced.
+- Formula text remains excluded from logs and sanitized failure responses.
+
 ## Secrets
 
 Never commit `.env`, API keys, tokens, passwords, connection strings, or model
