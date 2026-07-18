@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.api.router import api_router
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.errors import (
+    formula_generation_error_handler,
     formula_parser_error_handler,
     request_validation_error_handler,
     unexpected_error_handler,
@@ -15,6 +16,8 @@ from backend.app.core.middleware import RequestIDMiddleware
 from backend.app.services.formula_analysis.analyzer import FormulaAnalyzer
 from backend.app.services.formula_debugging.debugger import FormulaDebugger
 from backend.app.services.formula_explanation.explainer import FormulaExplainer
+from backend.app.services.formula_generation.errors import FormulaGenerationError
+from backend.app.services.formula_generation.generator import FormulaGenerator
 from backend.app.services.formula_parser.errors import FormulaParserError
 from backend.app.services.formula_parser.service import FormulaParserService
 
@@ -35,6 +38,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.formula_debugger = FormulaDebugger(
         application.state.formula_parser, application.state.formula_analyzer
     )
+    application.state.formula_generator = FormulaGenerator(
+        application.state.formula_parser,
+        application.state.formula_analyzer,
+        application.state.formula_explainer,
+    )
     application.add_middleware(RequestIDMiddleware)
     application.add_middleware(
         CORSMiddleware,
@@ -45,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.add_exception_handler(RequestValidationError, request_validation_error_handler)
     application.add_exception_handler(FormulaParserError, formula_parser_error_handler)
+    application.add_exception_handler(FormulaGenerationError, formula_generation_error_handler)
     application.add_exception_handler(Exception, unexpected_error_handler)
     application.include_router(api_router)
     return application

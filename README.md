@@ -4,8 +4,9 @@ A secure, professional conversational assistant for advanced Microsoft Excel wor
 The planned product covers formula engineering, workbook analysis, auditing, data
 quality, and retrieval-backed expert guidance. The current implementation includes
 the application foundation, a safe syntax parser, deterministic semantic analysis,
-structured formula explanations, and conservative formula-text diagnostics for a
-bounded Excel formula subset; formula evaluation and AI features are not yet present.
+structured formula explanations, conservative formula-text diagnostics, and
+deterministic generation for five bounded formula intents; formula evaluation and AI
+features are not yet present.
 
 ## Current capabilities
 
@@ -21,6 +22,8 @@ bounded Excel formula subset; formula evaluation and AI features are not yet pre
 - Deterministic function, argument, compatibility, volatility, and external-reference analysis
 - Deterministic AST-based formula summaries and source-ordered explanation steps
 - Confirmed and assumption-labeled formula diagnostics with workbook-context boundaries
+- Safe template-based lookup, conditional-sum, filtering, unique-value, and top-N generation
+- Generated primary, compatibility, and reusable solutions with analysis and explanation
 
 ## Quick start
 
@@ -62,6 +65,7 @@ The API is available at `http://localhost:8000`, and the web application at
 - [Formula semantic analysis](docs/features/formula-analysis.md)
 - [Formula explanation](docs/features/formula-explanation.md)
 - [Formula debugging](docs/features/formula-debugging.md)
+- [Formula generation](docs/features/formula-generation.md)
 
 ## Development workflow
 
@@ -74,9 +78,9 @@ review, and documentation under `docs/features/`.
 
 ## Safety status
 
-The parser, analyzer, explainer, and debugger treat formulas and external workbook
-references as inert text. They do not calculate formulas, open workbooks, execute
-macros, or resolve external links. Debugging results distinguish confirmed static
-evidence from risks that need workbook or cell-value context.
+The parser, analyzer, explainer, debugger, and generator treat formulas and references
+as inert text. They do not calculate formulas, open workbooks, execute macros, or
+resolve external links. Debugging results distinguish confirmed static evidence from
+workbook-context risks, and generator inputs accept only single non-external references.
 Never commit credentials, uploaded workbooks, personal datasets, or generated
 temporary files.

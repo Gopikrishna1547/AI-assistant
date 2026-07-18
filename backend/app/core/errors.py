@@ -7,6 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from backend.app.services.formula_generation.errors import FormulaGenerationError
 from backend.app.services.formula_parser.errors import FormulaParserError
 
 
@@ -50,6 +51,21 @@ async def formula_parser_error_handler(request: Request, exception: Exception) -
             message=error.message,
             request_id=request_id,
             details=error.safe_details(),
+        )
+    ).model_dump(exclude_none=True)
+    return JSONResponse(status_code=422, content=payload)
+
+
+async def formula_generation_error_handler(request: Request, exception: Exception) -> JSONResponse:
+    """Translate a safe generation-domain error into HTTP 422."""
+    if not isinstance(exception, FormulaGenerationError):
+        return await unexpected_error_handler(request, exception)
+    request_id = getattr(request.state, "request_id", "unavailable")
+    payload = ErrorResponse(
+        error=ErrorDetail(
+            code="formula_generation_error",
+            message=exception.message,
+            request_id=request_id,
         )
     ).model_dump(exclude_none=True)
     return JSONResponse(status_code=422, content=payload)

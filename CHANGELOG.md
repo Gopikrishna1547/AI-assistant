@@ -24,3 +24,5 @@ All notable changes to this project will be documented here. The format follows
 - `POST /api/v1/formulas/explain` with embedded semantic-analysis context.
 - Conservative formula diagnostics with confirmed and workbook-context risk labels.
 - `POST /api/v1/formulas/debug` with structured root-cause and prevention guidance.
+- Closed-catalog deterministic generation for five formula intents with safe reference inputs.
+- `POST /api/v1/formulas/generate` with explained primary, legacy, and reusable solutions.
