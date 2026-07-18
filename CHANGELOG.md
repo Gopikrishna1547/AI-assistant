@@ -22,3 +22,5 @@ All notable changes to this project will be documented here. The format follows
 - `POST /api/v1/formulas/analyze` with four advisory Excel compatibility profiles.
 - Deterministic formula summaries and typed source-ordered explanation steps.
 - `POST /api/v1/formulas/explain` with embedded semantic-analysis context.
+- Closed-catalog deterministic generation for five formula intents with safe reference inputs.
+- `POST /api/v1/formulas/generate` with explained primary, legacy, and reusable solutions.

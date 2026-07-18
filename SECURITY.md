@@ -62,6 +62,15 @@ Workbook handling is not implemented in Phase 1. Future workbook features must:
   execution path is introduced.
 - Formula text remains excluded from logs and sanitized failure responses.
 
+## Formula generation controls
+
+- Generation is restricted to a closed enumeration of intents and trusted templates.
+- User fields must parse as one non-external reference; functions, operators, literals,
+  and external workbook references are rejected as generation inputs.
+- Reference fields are length-bounded, and top-N count is limited to 1–1000.
+- Every output is parsed and analyzed before return and is never calculated or executed.
+- Formula and reference values remain excluded from logs and all error responses.
+
 ## Secrets
 
 Never commit `.env`, API keys, tokens, passwords, connection strings, or model

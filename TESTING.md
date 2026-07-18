@@ -29,6 +29,11 @@ operators, literals, arrays, missing arguments, known and unknown functions,
 unresolved reference kinds, compatibility context, parse-once and analyze-once API
 composition, request IDs, error reuse, and formula confidentiality.
 
+Formula-generation coverage includes every supported intent, default target and top-N
+count behavior, primary and reusable forms, lookup legacy compatibility, assumptions,
+performance notes, missing inputs, non-reference and external-reference rejection,
+API request IDs, sanitized domain errors, and request-data confidentiality.
+
 ## Frontend
 
 ```bash
