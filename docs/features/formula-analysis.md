@@ -99,5 +99,5 @@ Unexpected failures use the existing sanitized HTTP 500 response.
 - Unknown functions may be add-ins, defined names, or user-defined lambdas.
 - Compatibility varies by platform and update channel; findings are advisory for
   the selected profile.
-- Formula correction, prose explanation, debugging, optimization, generation,
-  workbook analysis, and batch analysis remain future work.
+- Formula correction, optimization, generation, workbook analysis, and batch analysis
+  remain future work. The separate debugging phase consumes these analysis findings.

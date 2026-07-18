@@ -62,6 +62,14 @@ Workbook handling is not implemented in Phase 1. Future workbook features must:
   execution path is introduced.
 - Formula text remains excluded from logs and sanitized failure responses.
 
+## Formula debugging controls
+
+- Diagnostics use only bounded parser output, static catalog metadata, and fixed rules.
+- Parser failures are converted from content-safe exceptions without storing formula text.
+- Workbook-dependent risks are labeled as assumptions rather than confirmed findings.
+- No cells, workbooks, names, external links, macros, or formulas are resolved or executed.
+- Formula content remains excluded from logs and sanitized error responses.
+
 ## Secrets
 
 Never commit `.env`, API keys, tokens, passwords, connection strings, or model

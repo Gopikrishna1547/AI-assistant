@@ -4,8 +4,9 @@
 
 The project is a modular monorepo with an HTTP API, web application, validated
 configuration, automated checks, local infrastructure definitions, and isolated
-Excel formula-parser, semantic-analysis, and deterministic-explanation domains. It
-does not yet contain formula calculation, generative explanation, workbook handling,
+Excel formula-parser, semantic-analysis, deterministic-explanation, and formula-text
+debugging domains. It does not yet contain formula calculation, generative explanation,
+workbook handling,
 AI, authentication, persistence, or retrieval functionality.
 
 ## Target architecture
@@ -43,6 +44,8 @@ replaced without splitting the deployment prematurely.
   declarative argument rules, compatibility profiles, and source-ordered findings.
 - `backend/app/services/formula_explanation/` owns deterministic AST summaries and
   typed, source-ordered explanation steps.
+- `backend/app/services/formula_debugging/` owns confirmed static diagnostics and
+  explicitly assumption-based workbook-context risks.
 
 The formula-parser domain has no dependency on FastAPI, databases, workbook
 libraries, LLM providers, filesystem access, or network access. The API translates
@@ -58,6 +61,10 @@ The formula-explanation domain consumes the same parse result and its matching
 analysis result. The HTTP adapter parses once, analyzes once, and then explains for
 `POST /api/v1/formulas/explain`. Explanation is structural and catalog-backed; it
 does not calculate results or infer workbook-specific intent.
+
+The formula-debugging domain catches parser failures as diagnostic results and consumes
+semantic analysis for valid formulas. It adds conservative AST risk rules without
+reading workbook state. The HTTP adapter exposes `POST /api/v1/formulas/debug`.
 
 ### Frontend
 
