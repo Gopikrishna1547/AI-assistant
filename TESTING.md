@@ -29,6 +29,11 @@ operators, literals, arrays, missing arguments, known and unknown functions,
 unresolved reference kinds, compatibility context, parse-once and analyze-once API
 composition, request IDs, error reuse, and formula confidentiality.
 
+Formula-debugging coverage includes parser failures as results, catalog diagnostics,
+Excel-profile compatibility, volatility, inert external links, explicit error literals,
+division-by-zero assumptions, spill and structured-reference risks, range-shape risks,
+clean formulas, stable source ordering, API request IDs, and formula confidentiality.
+
 Formula-generation coverage includes every supported intent, default target and top-N
 count behavior, primary and reusable forms, lookup legacy compatibility, assumptions,
 performance notes, missing inputs, non-reference and external-reference rejection,

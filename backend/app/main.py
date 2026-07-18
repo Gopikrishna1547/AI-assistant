@@ -14,6 +14,7 @@ from backend.app.core.errors import (
 )
 from backend.app.core.middleware import RequestIDMiddleware
 from backend.app.services.formula_analysis.analyzer import FormulaAnalyzer
+from backend.app.services.formula_debugging.debugger import FormulaDebugger
 from backend.app.services.formula_explanation.explainer import FormulaExplainer
 from backend.app.services.formula_generation.errors import FormulaGenerationError
 from backend.app.services.formula_generation.generator import FormulaGenerator
@@ -34,6 +35,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.formula_parser = FormulaParserService()
     application.state.formula_analyzer = FormulaAnalyzer()
     application.state.formula_explainer = FormulaExplainer()
+    application.state.formula_debugger = FormulaDebugger(
+        application.state.formula_parser, application.state.formula_analyzer
+    )
     application.state.formula_generator = FormulaGenerator(
         application.state.formula_parser,
         application.state.formula_analyzer,

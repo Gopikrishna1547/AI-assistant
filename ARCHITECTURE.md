@@ -4,10 +4,10 @@
 
 The project is a modular monorepo with an HTTP API, web application, validated
 configuration, automated checks, local infrastructure definitions, and isolated
-Excel formula-parser, semantic-analysis, deterministic-explanation, and bounded
-template-generation domains. It does not yet contain formula calculation,
-natural-language interpretation, workbook handling, AI, authentication, persistence,
-or retrieval functionality.
+Excel formula-parser, semantic-analysis, deterministic-explanation, formula-text
+debugging, and bounded template-generation domains. It does not yet contain formula
+calculation, natural-language interpretation, workbook handling, AI, authentication,
+persistence, or retrieval functionality.
 
 ## Target architecture
 
@@ -44,6 +44,8 @@ replaced without splitting the deployment prematurely.
   declarative argument rules, compatibility profiles, and source-ordered findings.
 - `backend/app/services/formula_explanation/` owns deterministic AST summaries and
   typed, source-ordered explanation steps.
+- `backend/app/services/formula_debugging/` owns confirmed static diagnostics and
+  explicitly assumption-based workbook-context risks.
 - `backend/app/services/formula_generation/` owns the closed intent catalog, trusted
   templates, reference validation, and generated-solution composition.
 
@@ -61,6 +63,10 @@ The formula-explanation domain consumes the same parse result and its matching
 analysis result. The HTTP adapter parses once, analyzes once, and then explains for
 `POST /api/v1/formulas/explain`. Explanation is structural and catalog-backed; it
 does not calculate results or infer workbook-specific intent.
+
+The formula-debugging domain catches parser failures as diagnostic results and consumes
+semantic analysis for valid formulas. It adds conservative AST risk rules without
+reading workbook state. The HTTP adapter exposes `POST /api/v1/formulas/debug`.
 
 The formula-generation domain accepts structured intents and single non-external
 references. It emits trusted templates, then parses, analyzes, and explains each

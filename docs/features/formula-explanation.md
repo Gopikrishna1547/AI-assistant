@@ -67,5 +67,5 @@ contracts. Unexpected failures use the existing sanitized HTTP 500 response.
 - Argument types, array shapes, names, `LET` bindings, and `LAMBDA` parameters are
   not resolved.
 - Unknown functions may be add-ins, defined names, or user-defined lambdas.
-- Formula correction, debugging, optimization, generation, workbook analysis, and
-  batch explanation remain future work.
+- Formula correction, optimization, generation, workbook analysis, and batch explanation
+  remain future work. The separate debugging phase consumes parser and analysis results.
