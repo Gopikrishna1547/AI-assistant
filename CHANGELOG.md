@@ -26,3 +26,5 @@ All notable changes to this project will be documented here. The format follows
 - `POST /api/v1/formulas/debug` with structured root-cause and prevention guidance.
 - Closed-catalog deterministic generation for five formula intents with safe reference inputs.
 - `POST /api/v1/formulas/generate` with explained primary, legacy, and reusable solutions.
+- Formula-local performance and maintainability detection with conservative `LET` extraction.
+- `POST /api/v1/formulas/optimize` with benefits, trade-offs, and workbook-context labels.

@@ -79,6 +79,19 @@ Workbook handling is not implemented in Phase 1. Future workbook features must:
 - Every output is parsed and analyzed before return and is never calculated or executed.
 - Formula and reference values remain excluded from logs and all error responses.
 
+## Formula optimization controls
+
+- Optimization consumes only bounded inert parser output and fixed local rules.
+- Whole-column and external references are classified as syntax; no cells, links,
+  names, or workbooks are opened, resolved, refreshed, or calculated.
+- Automatic output is limited to one exactly repeated non-volatile expression in a
+  compatibility-gated `LET` template.
+- Generated output is reparsed under the same length, token, nesting, and argument
+  limits before it is returned.
+- `INDIRECT` and `OFFSET` are never cached or rewritten automatically because doing so
+  can change intended recalculation behavior.
+- Formula content remains excluded from logs and sanitized failure responses.
+
 ## Secrets
 
 Never commit `.env`, API keys, tokens, passwords, connection strings, or model
