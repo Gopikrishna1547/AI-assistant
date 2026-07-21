@@ -11,8 +11,11 @@ from backend.app.services.formula_parser.models import (
 )
 
 _CELL = r"\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}"
+_COLUMN = r"\$?[A-Za-z]{1,3}"
 _QUALIFIER = r"(?:'(?:[^']|'')+'|(?:\[[^\]\r\n]+\])?[A-Za-z_][A-Za-z0-9_.]*)!"
-_REFERENCE_PATTERN = re.compile(rf"(?:(?:{_QUALIFIER})?{_CELL}(?::{_CELL})?)")
+_REFERENCE_PATTERN = re.compile(
+    rf"(?:(?:{_QUALIFIER})?(?:{_COLUMN}:{_COLUMN}|{_CELL}(?::{_CELL})?))"
+)
 _QUALIFIED_NAME_PATTERN = re.compile(rf"(?:{_QUALIFIER})[A-Za-z_\\][A-Za-z0-9_.\\]*")
 _NUMBER_PATTERN = re.compile(r"(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?")
 _IDENTIFIER_PATTERN = re.compile(r"[A-Za-z_\\][A-Za-z0-9_.\\]*")

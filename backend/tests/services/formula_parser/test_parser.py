@@ -112,6 +112,16 @@ def test_external_reference_is_inert_and_warned() -> None:
     assert all(warning.code == "external_reference_inert" for warning in result.warnings)
 
 
+def test_entire_column_ranges_are_inert_typed_references() -> None:
+    result = parse("=SUM(A:A)+SUM('Sales 2026'!$B:$D)")
+    references = [node for node in _walk(result.ast) if isinstance(node, ReferenceNode)]
+    assert [reference.text for reference in references] == ["A:A", "'Sales 2026'!$B:$D"]
+    assert [reference.kind for reference in references] == [
+        ReferenceKind.RANGE,
+        ReferenceKind.SHEET,
+    ]
+
+
 def test_source_span_covers_original_function() -> None:
     result = parse("=SUM(A1:A10)")
     assert result.ast.span.start == 1

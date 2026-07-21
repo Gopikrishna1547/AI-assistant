@@ -31,7 +31,8 @@ The Phase 2 parser supports invariant English Excel formula syntax beginning wit
 - Double-quoted strings and escaped double quotes
 - `TRUE` and `FALSE`
 - Common Excel error literals, including dynamic-array errors
-- A1 cell, mixed, absolute, contiguous range, and quoted-sheet references
+- A1 cell, mixed, absolute, contiguous range, whole-column range, and quoted-sheet
+  references
 - Workbook-qualified references as inert data
 - Named ranges and unknown function identifiers
 - Table-qualified and unqualified structured references
@@ -182,7 +183,7 @@ The public API uses the safe defaults.
 Tests cover token spans, operator precedence, Excel exponent associativity, unary
 and postfix operators, nested `LET` and dynamic-array formulas, escaped strings,
 quoted sheets, absolute and mixed references, structured references, named ranges,
-arrays, errors, unknown functions, inert external references, malformed input,
+whole-column ranges, arrays, errors, unknown functions, inert external references, malformed input,
 unsupported notation, every limit, API contracts, request IDs, and absence of
 formula content in errors and logs.
 
