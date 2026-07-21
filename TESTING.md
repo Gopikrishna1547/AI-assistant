@@ -1,6 +1,7 @@
 # Testing and Validation
 
-Phase 1 uses deterministic backend unit/API tests, a frontend component test, static
+The current implementation uses deterministic backend unit/API tests, a frontend
+component test, static
 analysis, production build validation, and Docker configuration validation.
 
 ## Backend
@@ -39,6 +40,15 @@ count behavior, primary and reusable forms, lookup legacy compatibility, assumpt
 performance notes, missing inputs, non-reference and external-reference rejection,
 API request IDs, sanitized domain errors, and request-data confidentiality.
 
+Formula-optimization coverage includes whole-column and large-array findings,
+volatility, external dependencies, repeated calculations and lookups, compatibility-
+gated `LET` rewriting, nested `IF` and helper-column guidance, Power Query candidates,
+clean formulas, source spans, strict API requests, OpenAPI registration, parser-error
+reuse, request IDs, and formula confidentiality.
+
+Backend service tests are the unit suite. Tests under `backend/tests/api/` exercise the
+assembled FastAPI application and serve as in-process integration tests.
+
 ## Frontend
 
 ```bash
@@ -55,6 +65,17 @@ docker compose config --quiet
 git diff --check
 git status --short
 ```
+
+Dependency and repository security checks used for feature validation are:
+
+```bash
+.venv/bin/python -m pip check
+npm --prefix frontend audit --audit-level=high
+git grep -nE '(BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|AKIA[0-9A-Z]{16})' -- ':!TESTING.md'
+```
+
+The final command is expected to return no matches. Dependency audits require access
+to their package registries; report a registry or network failure explicitly.
 
 Docker image builds require network access to retrieve base images and dependencies.
 If a Docker daemon is unavailable, configuration validation remains mandatory and

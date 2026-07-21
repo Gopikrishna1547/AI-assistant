@@ -5,9 +5,9 @@
 The project is a modular monorepo with an HTTP API, web application, validated
 configuration, automated checks, local infrastructure definitions, and isolated
 Excel formula-parser, semantic-analysis, deterministic-explanation, formula-text
-debugging, and bounded template-generation domains. It does not yet contain formula
-calculation, natural-language interpretation, workbook handling, AI, authentication,
-persistence, or retrieval functionality.
+debugging, bounded template-generation, and static formula-optimization domains. It does
+not yet contain formula calculation, natural-language interpretation, workbook handling,
+AI, authentication, persistence, or retrieval functionality.
 
 ## Target architecture
 
@@ -48,6 +48,8 @@ replaced without splitting the deployment prematurely.
   explicitly assumption-based workbook-context risks.
 - `backend/app/services/formula_generation/` owns the closed intent catalog, trusted
   templates, reference validation, and generated-solution composition.
+- `backend/app/services/formula_optimization/` owns formula-local performance and
+  maintainability rules plus conservative compatibility-gated `LET` rewriting.
 
 The formula-parser domain has no dependency on FastAPI, databases, workbook
 libraries, LLM providers, filesystem access, or network access. The API translates
@@ -72,6 +74,11 @@ The formula-generation domain accepts structured intents and single non-external
 references. It emits trusted templates, then parses, analyzes, and explains each
 solution for `POST /api/v1/formulas/generate`. It does not interpret free text or
 access a workbook.
+
+The formula-optimization domain parses inert formula text and exposes source-ordered
+findings through `POST /api/v1/formulas/optimize`. It can extract one exactly repeated,
+non-volatile function expression into `LET` for compatible targets. Suggestions that
+need data size, dependency, or workbook-layout evidence remain advisory.
 
 ### Frontend
 

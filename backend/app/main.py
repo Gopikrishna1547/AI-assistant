@@ -18,6 +18,7 @@ from backend.app.services.formula_debugging.debugger import FormulaDebugger
 from backend.app.services.formula_explanation.explainer import FormulaExplainer
 from backend.app.services.formula_generation.errors import FormulaGenerationError
 from backend.app.services.formula_generation.generator import FormulaGenerator
+from backend.app.services.formula_optimization.optimizer import FormulaOptimizer
 from backend.app.services.formula_parser.errors import FormulaParserError
 from backend.app.services.formula_parser.service import FormulaParserService
 
@@ -43,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         application.state.formula_analyzer,
         application.state.formula_explainer,
     )
+    application.state.formula_optimizer = FormulaOptimizer(application.state.formula_parser)
     application.add_middleware(RequestIDMiddleware)
     application.add_middleware(
         CORSMiddleware,
